@@ -52,6 +52,20 @@ same translation can be shown in an overlay on the PC, in OBS for streamers, on 
 Samsung Tizen TV app, or on a phone or tablet on the home network. The interface itself speaks 33 languages,
 including right-to-left layouts.
 
+### How a line gets translated
+
+1. **OCR** reads the English text from the picture — the game window, a capture card, or an OBS source.
+2. The **translation memory** is checked first: reviewed translations downloaded from `vitranslator.app`, cached
+   locally in `profile` (`shared-gta6-fa.bin`, `sync-state.json`) and usable offline. "Translation memory only"
+   in the settings shows nothing but these.
+3. If the line is not in memory, the **local engine** translates it. In this build that is the quantized
+   `marian-en-fa` ONNX encoder/decoder running on the CPU — no account, no key, no network.
+
+For comparison: the official Windows build downloads `Xenova/opus-mt-en-ar` (~110 MB) from Hugging Face on first use
+for Arabic. This build ships the Persian model instead (~78 MB inside `profile`), so nothing is downloaded for
+Persian. The Android app uses Google ML Kit on the phone (~30 MB per language pack); ML Kit has no Persian model, so
+the Android fork is a rebrand only — offline Persian is a Windows feature here.
+
 ### Credits and upstream projects
 
 - **Desktop app** (this fork's base, tag `v2.1.0`): [vi-translator/vi-translator-desktop](https://github.com/vi-translator/vi-translator-desktop/releases/tag/v2.1.0)
