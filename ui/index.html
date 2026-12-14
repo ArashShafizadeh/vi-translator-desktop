@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VI Translator</title>
+    <title>Learnit | VI Translator</title>
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="logo.png" />
@@ -14,7 +14,7 @@
       <div class="hd-start">
         <div class="brand">
           <img class="logo" src="logo.png" alt="" />
-          <div class="brand-text"><span class="name">VI Translator</span><span id="app-version" class="version"></span></div>
+          <div class="brand-text"><span class="name">Learnit | VI Translator</span><span id="app-version" class="version"></span></div>
         </div>
         <div class="modes" role="tablist">
           <button data-mode="setup" role="tab"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n>Setup</span></button>
@@ -45,6 +45,7 @@
           </label>
         </div>
         <span class="hd-sep"></span>
+        <button id="learnit-about" class="btn" type="button" aria-haspopup="dialog" data-i18n-title title="Learnit channels">Learnit</button>
         <label class="lang-pick" data-i18n-title title="App language">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
           <select id="ui-lang" class="ui-lang"></select>
@@ -55,6 +56,18 @@
         </button>
       </div>
     </header>
+    <dialog id="learnit-dialog" class="ask" aria-labelledby="learnit-heading">
+      <h2 id="learnit-heading">Learnit | VI Translator</h2>
+      <p dir="ltr">@learnitbyarash</p>
+      <p class="hint" data-i18n>Guides, new builds and support are on these channels.</p>
+      <div class="toolbar">
+        <button class="btn" type="button" data-learnit-channel="youtube" data-i18n-title title="YouTube channel">YouTube</button>
+        <button class="btn" type="button" data-learnit-channel="instagram" data-i18n-title title="Instagram page">Instagram</button>
+        <button class="btn" type="button" data-learnit-channel="telegram" data-i18n-title title="Telegram channel">Telegram</button>
+      </div>
+      <p id="learnit-link-error" role="status" hidden></p>
+      <form method="dialog"><button class="btn" data-i18n>Close</button></form>
+    </dialog>
     <div id="update-bar" class="update-bar hidden">
       <span id="update-text"></span>
       <button id="update-now" class="btn" data-i18n>Update now</button>

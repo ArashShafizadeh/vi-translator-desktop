@@ -2,6 +2,24 @@ const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
 
+const learnitDialog = $("learnit-dialog");
+const learnitLinkError = $("learnit-link-error");
+$("learnit-about").addEventListener("click", () => {
+  learnitLinkError.hidden = true;
+  learnitDialog.showModal();
+});
+learnitDialog.querySelectorAll("[data-learnit-channel]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    learnitLinkError.hidden = true;
+    try {
+      await invoke("open_learnit_channel", { channel: button.dataset.learnitChannel });
+    } catch (error) {
+      learnitLinkError.textContent = String(error);
+      learnitLinkError.hidden = false;
+    }
+  });
+});
+
 let cfg = null;
 let frameSize = { w: 0, h: 0 }; // captured window size (physical px)
 let shown = { w: 0, h: 0 }; // preview image size on screen (CSS px)
