@@ -385,6 +385,7 @@ fn open_learnit_channel(webview: tauri::Webview, channel: &str) -> Result<(), St
         "youtube" => "https://www.youtube.com/@learnitbyarash",
         "instagram" => "https://www.instagram.com/learnitbyarash/",
         "telegram" => "https://t.me/learnitbyarash",
+        "website" => "https://vitranslator.app/",
         _ => return Err("Unknown Learnit channel".into()),
     };
     open_url(url)

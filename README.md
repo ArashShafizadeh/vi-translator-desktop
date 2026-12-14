@@ -38,6 +38,34 @@ full rebuild.
 
 ---
 
+## The official project
+
+The original app, its documentation and the setup guides live at **[vitranslator.app](https://vitranslator.app/)**.
+In the project's own words:
+
+> VI Translator reads the game's subtitles from your screen and shows them translated, live, over the game:
+> on your PC, in OBS, or on your TV. Free. No account. Never touches the game.
+
+It reads the picture like a viewer would — from the game window, a capture card or an OBS source — translates it, and
+draws the translation over the game. Highlighted words keep their colours and controller buttons stay in place. The
+same translation can be shown in an overlay on the PC, in OBS for streamers, on a Google TV / Android TV, LG webOS or
+Samsung Tizen TV app, or on a phone or tablet on the home network. The interface itself speaks 33 languages,
+including right-to-left layouts.
+
+### Credits and upstream projects
+
+- **Desktop app** (this fork's base, tag `v2.1.0`): [vi-translator/vi-translator-desktop](https://github.com/vi-translator/vi-translator-desktop/releases/tag/v2.1.0)
+- **Android app** (tag `v2.0.11`): [vi-translator/vi-translator-android](https://github.com/vi-translator/vi-translator-android/releases/tag/v2.0.11)
+- **Shared client core**: [vi-translator/vi-translator-client-core](https://github.com/vi-translator/vi-translator-client-core)
+- **Official site**: [vitranslator.app](https://vitranslator.app/)
+- **English → Persian model** (`marian-en-fa`, MIT): [omid1989ahmadi/marian-en-fa](https://huggingface.co/omid1989ahmadi/marian-en-fa)
+
+Bundled third-party work: [chiaki-ng](https://github.com/streetpea/chiaki-ng) (PS5 remote play),
+[libusb](https://github.com/libusb/libusb), [libuvc](https://github.com/libuvc/libuvc),
+[Mbed TLS](https://github.com/Mbed-TLS/mbedtls), ONNX Runtime, PaddleOCR, and [Tauri](https://tauri.app/).
+
+---
+
 ## What it does
 
 - Reads the game's **subtitles and instructions** and shows them translated, in an overlay or in OBS.
