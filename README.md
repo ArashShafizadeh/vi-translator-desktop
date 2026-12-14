@@ -1,10 +1,40 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="VI Translator logo" width="160" />
+  <img src="src-tauri/icons/icon.png" alt="Learnit | VI Translator logo" width="160" />
 </p>
 
-<h1 align="center">VI Translator - Desktop</h1>
+<h1 align="center">Learnit | VI Translator - Desktop</h1>
 
 <p align="center">Live subtitles in your language for Grand Theft Auto VI, read straight from the screen.</p>
+
+---
+
+## This fork
+
+This is the **Learnit** build of VI Translator, forked from
+[vi-translator/vi-translator-desktop](https://github.com/vi-translator/vi-translator-desktop) at tag `v2.1.0`.
+The original project is licensed under the **GNU AGPL-3.0**; this fork stays under the same licence and keeps
+the original copyright notices in [LICENSE](LICENSE).
+
+What changed compared with upstream:
+
+- **Name, logo, window title and app icon** are now Learnit | VI Translator.
+- A **Learnit dialog** in the header links to the project's YouTube, Instagram and Telegram channels.
+- **Offline English → Persian translation** is wired in through the
+  [Learnit core fork](https://github.com/ArashShafizadeh/vi-translator-client-core) (Marian `marian-en-fa` ONNX model,
+  MIT), and Persian strings were added for the new dialog.
+- The `core` submodule points at the Learnit fork, so a fresh clone builds the Persian engine.
+
+Ready-made Windows builds are attached to the
+[releases](https://github.com/ArashShafizadeh/vi-translator-desktop/releases) — the ZIP is portable: extract it,
+then run `Learnit-VI-Translator.exe`, which keeps the models and settings inside the `profile` folder next to it.
+
+### Building the Windows release
+
+The build is a plain `cargo build --release --target x86_64-pc-windows-msvc` of `src-tauri` with the `VIT_RELEASE=1`
+environment variable set. The published binary was produced with a portable toolchain (LLVM `clang-cl`/`lld-link`,
+a trimmed Windows SDK, `CARGO_PROFILE_RELEASE_STRIP=symbols`, `CARGO_PROFILE_RELEASE_LTO=false`) so no Visual Studio
+installation is required. `ui/` is embedded into the executable at compile time, so any change under `ui/` needs a
+full rebuild.
 
 ---
 
